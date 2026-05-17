@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --red: #E24B4A;
+    --red-dark: #A32D2D;
+    --red-glow: rgba(226,75,74,0.15);
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #1a1a1a;
+    --border: rgba(255,255,255,0.07);
+    --text: #ffffff;
+    --muted: rgba(255,255,255,0.45);
+    --accent: #E24B4A;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.92);
+    border-bottom: 0.5px solid var(--border);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 56px;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 3px;
+    color: var(--text);
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover, .nav-links a.active { color: var(--text); }
+
+  .nav-cta {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .nav-cta:hover { background: var(--red-dark); transform: scale(0.98); }
+
+  /* SECTIONS */
+  .section { display: none; animation: fadeIn 0.35s ease; }
+  .section.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 4rem 2rem;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0808 40%, #0a0a0a 100%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0px, transparent 1px, transparent 40px),
+                      repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0px, transparent 1px, transparent 40px);
+  }
+
+  .hero-accent {
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(226,75,74,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--red-glow);
+    border: 0.5px solid rgba(226,75,74,0.4);
+    padding: 6px 14px;
+    border-radius: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 8vw, 88px);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+    display: block;
+  }
+
+  .hero p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 440px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .btn-primary:hover { background: var(--red-dark); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 0.5px solid rgba(255,255,255,0.25);
+    padding: 14px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.05); }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .stat-item {
+    padding: 1.5rem 2rem;
+    border-right: 0.5px solid var(--border);
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+  }
+
+  /* MEMBERSHIP */
+  .section-inner { padding: 3rem 2rem; }
+
+  .section-header { margin-bottom: 2.5rem; }
+
+  .section-kicker {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .plan-card {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    padding: 1.75rem;
+    position: relative;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+
+  .plan-card:hover { border-color: rgba(255,255,255,0.15); transform: translateY(-2px); }
+
+  .plan-card.featured {
+    border: 1px solid var(--red);
+    background: linear-gradient(180deg, rgba(226,75,74,0.06) 0%, var(--bg2) 100%);
+  }
+
+  .plan-badge {
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--red);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 14px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .plan-name {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .plan-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .plan-price sup { font-size: 24px; vertical-align: super; }
+  .plan-price span { font-size: 16px; color: var(--muted); font-family: 'DM Sans', sans-serif; font-weight: 400; }
+
+  .plan-features {
+    list-style: none;
+    margin: 1.5rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .plan-features li {
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .plan-features li::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: rgba(226,75,74,0.2);
+    border: 1px solid rgba(226,75,74,0.4);
+    flex-shrink: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='8' viewBox='0 0 10 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 4L3.5 6.5L9 1' stroke='%23E24B4A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  /* CLASSES */
+  .classes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .class-card {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .class-card:hover { border-color: rgba(226,75,74,0.4); background: var(--bg3); }
+
+  .class-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--red-glow);
+    border: 0.5px solid rgba(226,75,74,0.3);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 20px;
+  }
+
+  .class-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+  }
+
+  .class-meta {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    gap: 12px;
+  }
+
+  /* TRAINERS */
+  .trainers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .trainer-card {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .trainer-card:hover { border-color: rgba(255,255,255,0.2); }
+
+  .trainer-avatar {
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    position: relative;
+  }
+
+  .trainer-avatar::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: linear-gradient(transparent, var(--bg2));
+  }
+
+  .trainer-info { padding: 1rem 1.25rem 1.25rem; }
+
+  .trainer-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1.5px;
+    margin-bottom: 2px;
+  }
+
+  .trainer-specialty {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .trainer-bio { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* TRACKER */
+  .tracker-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .tracker-metric {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    padding: 1.25rem;
+  }
+
+  .metric-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .metric-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .metric-unit { font-size: 16px; color: var(--muted); font-family: 'DM Sans', sans-serif; }
+
+  .metric-bar {
+    margin-top: 0.75rem;
+    height: 3px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .metric-fill { height: 100%; background: var(--red); border-radius: 2px; }
+
+  /* NUTRITION */
+  .nutrition-bars { display: flex; flex-direction: column; gap: 16px; }
+
+  .nut-row { }
+
+  .nut-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+
+  .nut-name { font-size: 13px; font-weight: 500; }
+
+  .nut-val { font-size: 12px; color: var(--muted); }
+
+  .nut-bar { height: 6px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; }
+
+  .nut-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+
+  .nut-fill.green { background: #639922; }
+  .nut-fill.yellow { background: #BA7517; }
+  .nut-fill.red { background: var(--red); }
+
+  /* SCHEDULE */
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: auto repeat(7, 1fr);
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .sch-header {
+    background: var(--bg3);
+    border: 0.5px solid var(--border);
+    border-radius: 3px;
+    padding: 6px 8px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .sch-time {
+    background: transparent;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .sch-cell {
+    border-radius: 3px;
+    padding: 6px;
+    min-height: 44px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .sch-cell:hover { opacity: 0.8; }
+
+  .sch-cell.empty { background: var(--bg2); border: 0.5px solid var(--border); }
+
+  .sch-class {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+  }
+
+  .sch-cell.crossfit { background: rgba(226,75,74,0.15); border: 0.5px solid rgba(226,75,74,0.3); }
+  .sch-cell.crossfit .sch-class { color: #F09595; }
+
+  .sch-cell.yoga { background: rgba(127,119,221,0.15); border: 0.5px solid rgba(127,119,221,0.3); }
+  .sch-cell.yoga .sch-class { color: #AFA9EC; }
+
+  .sch-cell.boxing { background: rgba(239,159,39,0.15); border: 0.5px solid rgba(239,159,39,0.3); }
+  .sch-cell.boxing .sch-class { color: #FAC775; }
+
+  .sch-cell.hiit { background: rgba(29,158,117,0.15); border: 0.5px solid rgba(29,158,117,0.3); }
+  .sch-cell.hiit .sch-class { color: #5DCAA5; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--red-glow);
+    border: 0.5px solid rgba(226,75,74,0.3);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+
+  .contact-detail-label { font-size: 11px; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 3px; }
+  .contact-detail-val { font-size: 14px; font-weight: 500; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 10px; }
+
+  .contact-form input, .contact-form textarea {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 3px;
+    color: var(--text);
+    padding: 12px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    width: 100%;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+
+  .contact-form input::placeholder, .contact-form textarea::placeholder { color: var(--muted); }
+  .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: rgba(226,75,74,0.5); }
+
+  .occupancy-bar {
+    display: flex;
+    gap: 4px;
+    margin-top: 8px;
+  }
+
+  .occ-seg {
+    height: 20px;
+    flex: 1;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .occ-seg.active-green { background: #3B6D11; }
+  .occ-seg.active-yellow { background: #854F0B; }
+  .occ-seg.active-red { background: var(--red-dark); }
+
+</style>
+
+<h2 class="sr-only">IronCore Fitness — interactive website preview with navigation, hero, memberships, classes, trainers, schedule, tracker, nutrition, and contact sections</h2>
+
+<nav>
+  <div class="nav-logo">IRON<span>CORE</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" class="active" onclick="showSection('home',this)">Home</a></li>
+    <li><a href="#" onclick="showSection('membership',this)">Membership</a></li>
+    <li><a href="#" onclick="showSection('classes',this)">Classes</a></li>
+    <li><a href="#" onclick="showSection('trainers',this)">Trainers</a></li>
+    <li><a href="#" onclick="showSection('schedule',this)">Schedule</a></li>
+    <li><a href="#" onclick="showSection('tracker',this)">Tracker</a></li>
+    <li><a href="#" onclick="showSection('nutrition',this)">Nutrition</a></li>
+    <li><a href="#" onclick="showSection('contact',this)">Contact</a></li>
+  </ul>
+  <button class="nav-cta">Join Now</button>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="section active">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-accent"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Now Accepting Members</div>
+      <h1>BUILD YOUR<em>BEST BODY</em></h1>
+      <p>Train with elite coaches. Access world-class equipment. Join a community of 3,000+ athletes who've transformed their lives at IronCore.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showSection('membership', document.querySelectorAll('.nav-links a')[1])">View Memberships</button>
+        <button class="btn-secondary" onclick="showSection('classes', document.querySelectorAll('.nav-links a')[2])">Explore Classes</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num">3,200+</div>
+      <div class="stat-label">Active Members</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">42</div>
+      <div class="stat-label">Elite Trainers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">80+</div>
+      <div class="stat-label">Weekly Classes</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12yr</div>
+      <div class="stat-label">Of Excellence</div>
+    </div>
+  </div>
+
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-kicker">Gym Occupancy — Live</div>
+      <div class="section-title">Current Status</div>
+    </div>
+
+    <div style="background:var(--bg2); border:0.5px solid var(--border); border-radius:4px; padding:1.5rem;">
+      <div style="display:flex; gap:2rem; margin-bottom:1.5rem;">
+        <div>
+          <div style="font-size:11px; color:var(--muted); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:4px;">Current Load</div>
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:36px; color:#639922; line-height:1;">MODERATE</div>
+        </div>
+        <div>
+          <div style="font-size:11px; color:var(--muted); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:4px;">People Inside</div>
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:36px; line-height:1;">48 <span style="font-size:18px; color:var(--muted); font-family:'DM Sans',sans-serif;">/ 120</span></div>
+        </div>
+        <div>
+          <div style="font-size:11px; color:var(--muted); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:4px;">Best Time Today</div>
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:36px; line-height:1; color:#639922;">6:00 AM</div>
+        </div>
+      </div>
+      <div style="font-size:11px; color:var(--muted); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:6px;">Hourly Forecast</div>
+      <div class="occupancy-bar">
+        <div class="occ-seg active-green"></div>
+        <div class="occ-seg active-green"></div>
+        <div class="occ-seg active-yellow"></div>
+        <div class="occ-seg active-yellow"></div>
+        <div class="occ-seg active-red"></div>
+        <div class="occ-seg active-red"></div>
+        <div class="occ-seg active-yellow"></div>
+        <div class="occ-seg active-green"></div>
+        <div class="occ-seg active-green"></div>
+        <div class="occ-seg active-yellow"></div>
+        <div class="occ-seg active-red"></div>
+        <div class="occ-seg active-red"></div>
+      </div>
+      <div style="display:flex; gap:1.5rem; margin-top:8px;">
+        <div style="display:flex; align-items:center; gap:5px; font-size:11px; color:var(--muted);"><div style="width:8px; height:8px; background:#3B6D11; border-radius:50%;"></div> Quiet</div>
+        <div style="display:flex; align-items:center; gap:5px; font-size:11px; color:var(--muted);"><div style="width:8px; height:8px; background:#854F0B; border-radius:50%;"></div> Moderate</div>
+        <div style="display:flex; align-items:center; gap:5px; font-size:11px; color:var(--muted);"><div style="width:8px; height:8px; background:var(--red-dark); border-radius:50%;"></div> Busy</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MEMBERSHIP -->
+<div id="membership" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-kicker">Choose Your Plan</div>
+      <div class="section-title">Membership Tiers</div>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <div class="plan-name">Basic</div>
+        <div class="plan-price"><sup>$</sup>29<span>/mo</span></div>
+        <ul class="plan-features">
+          <li>Full gym access</li>
+          <li>Locker room & showers</li>
+          <li>3 group classes/week</li>
+          <li>Fitness assessment</li>
+          <li>Member app access</li>
+        </ul>
+        <button class="btn-secondary" style="width:100%">Get Started</button>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-badge">Most Popular</div>
+        <div class="plan-name">Premium</div>
+        <div class="plan-price"><sup>$</sup>59<span>/mo</span></div>
+        <ul class="plan-features">
+          <li>All Basic features</li>
+          <li>Unlimited classes</li>
+          <li>Sauna & recovery zone</li>
+          <li>Nutrition consultation</li>
+          <li>Group training sessions</li>
+        </ul>
+        <button class="btn-primary" style="width:100%">Get Started</button>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">Elite</div>
+        <div class="plan-price"><sup>$</sup>129<span>/mo</span></div>
+        <ul class="plan-features">
+          <li>All Premium features</li>
+          <li>Personal trainer (4x/mo)</li>
+          <li>VIP lounge access</li>
+          <li>Priority class booking</li>
+          <li>Ice bath & massage</li>
+        </ul>
+        <button class="btn-secondary" style="width:100%">Get Started</button>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem; background:var(--bg2); border:0.5px solid var(--border); border-radius:4px; padding:1.25rem; display:flex; align-items:center; gap:1rem;">
+      <div style="font-size:20px;">🎓</div>
+      <div>
+        <div style="font-size:13px; font-weight:600; margin-bottom:2px;">Student & Corporate Discounts</div>
+        <div style="font-size:12px; color:var(--muted);">Up to 20% off with valid student ID or corporate partnership. Contact us for group rates.</div>
+      </div>
+      <button class="btn-secondary" style="margin-left:auto; white-space:nowrap; padding:10px 20px; font-size:11px;">Learn More</button>
+    </div>
+  </div>
+</div>
+
+<!-- CLASSES -->
+<div id="classes" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-kicker">What We Offer</div>
+      <div class="section-title">Classes & Programs</div>
+    </div>
+    <div class="classes-grid">
+      <div class="class-card">
+        <div class="class-icon"><i class="ti ti-bolt" aria-hidden="true" style="color:var(--accent)"></i></div>
+        <div class="class-name">CrossFit</div>
+        <div class="class-meta"><span>60 min</span><span>Advanced</span><span>12 spots</span></div>
+      </div>
+      <div class="class-card">
+        <div class="class-icon"><i class="ti ti-yin-yang" aria-hidden="true" style="color:#AFA9EC"></i></div>
+        <div class="class-name">Yoga Flow</div>
+        <div class="class-meta"><span>50 min</span><span>All levels</span><span>20 spots</span></div>
+      </div>
+      <div class="class-card">
+        <div class="class-icon"><i class="ti ti-boxing-glove" aria-hidden="true" style="color:#FAC775; font-size:18px"></i></div>
+        <div class="class-name">Boxing</div>
+        <div class="class-meta"><span>45 min</span><span>Beginner</span><span>10 spots</span></div>
+      </div>
+      <div class="class-card">
+        <div class="class-icon"><i class="ti ti-flame" aria-hidden="true" style="color:#5DCAA5"></i></div>
+        <div class="class-name">HIIT</div>
+        <div class="class-meta"><span>30 min</span><span>Intermediate</span><span>15 spots</span></div>
+      </div>
+      <div class="class-card">
+        <div class="class-icon"><i class="ti ti-heart-rate-monitor" aria-hidden="true" style="color:var(--accent)"></i></div>
+        <div class="class-name">MMA</div>
+        <div class="class-meta"><span>75 min</span><span>Advanced</span><span>8 spots</span></div>
+      </div>
+      <div class="class-card">
+        <div class="class-icon"><i class="ti ti-activity" aria-hidden="true" style="color:#AFA9EC"></i></div>
+        <div class="class-name">Pilates</div>
+        <div class="class-meta"><span>55 min</span><span>All levels</span><span>18 spots</span></div>
+      </div>
+      <div class="class-card">
+        <div class="class-icon"><i class="ti ti-barbell" aria-hidden="true" style="color:#FAC775"></i></div>
+        <div class="class-name">Strength</div>
+        <div class="class-meta"><span>60 min</span><span>Intermediate</span><span>10 spots</span></div>
+      </div>
+      <div class="class-card">
+        <div class="class-icon"><i class="ti ti-run" aria-hidden="true" style="color:#5DCAA5"></i></div>
+        <div class="class-name">Cardio Blast</div>
+        <div class="class-meta"><span>40 min</span><span>Beginner</span><span>20 spots</span></div>
+      </div>
+      <div class="class-card">
+        <div class="class-icon"><i class="ti ti-sport-billard" aria-hidden="true" style="color:var(--accent)"></i></div>
+        <div class="class-name">Functional</div>
+        <div class="class-meta"><span>50 min</span><span>All levels</span><span>12 spots</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRAINERS -->
+<div id="trainers" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-kicker">Meet the Team</div>
+      <div class="section-title">Elite Trainers</div>
+    </div>
+    <div class="trainers-grid">
+      <div class="trainer-card">
+        <div class="trainer-avatar" style="background:linear-gradient(135deg,#1a0808,#2a1010);">💪</div>
+        <div class="trainer-info">
+          <div class="trainer-name">Marcus Blake</div>
+          <div class="trainer-specialty">Strength & Powerlifting</div>
+          <div class="trainer-bio">12 years coaching competitive powerlifters. IPF certified. Specializes in progressive overload programming and competition prep.</div>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-avatar" style="background:linear-gradient(135deg,#0a0a1a,#10102a);">🥊</div>
+        <div class="trainer-info">
+          <div class="trainer-name">Layla Santos</div>
+          <div class="trainer-specialty">MMA & Boxing</div>
+          <div class="trainer-bio">Former professional MMA fighter. 8 years coaching combat sports. Certified striking coach with a focus on technique and conditioning.</div>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-avatar" style="background:linear-gradient(135deg,#0a1a0a,#102010);">🧘</div>
+        <div class="trainer-info">
+          <div class="trainer-name">Zara Okafor</div>
+          <div class="trainer-specialty">Yoga & Mobility</div>
+          <div class="trainer-bio">RYT-500 certified yoga instructor. Expert in injury rehabilitation and flexibility. Works with athletes on recovery protocols.</div>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-avatar" style="background:linear-gradient(135deg,#1a1000,#2a1a00);">⚡</div>
+        <div class="trainer-info">
+          <div class="trainer-name">Diego Reyes</div>
+          <div class="trainer-specialty">CrossFit & HIIT</div>
+          <div class="trainer-bio">CrossFit Level 3 trainer. Coaches both competitive CrossFit athletes and beginners. Known for high-energy, results-driven sessions.</div>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-avatar" style="background:linear-gradient(135deg,#0f0a1a,#1a1030);">🥗</div>
+        <div class="trainer-info">
+          <div class="trainer-name">Priya Nair</div>
+          <div class="trainer-specialty">Nutrition & Wellness</div>
+          <div class="trainer-bio">Registered dietitian with sports nutrition certification. Designs personalized meal plans and macro strategies for performance.</div>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-avatar" style="background:linear-gradient(135deg,#1a0a0a,#280808);">🏃</div>
+        <div class="trainer-info">
+          <div class="trainer-name">Tom Hargrove</div>
+          <div class="trainer-specialty">Cardio & Endurance</div>
+          <div class="trainer-bio">Marathon runner and endurance coach. Designs VO2 max programs and heart rate zone training for athletes of all levels.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCHEDULE -->
+<div id="schedule" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-kicker">This Week</div>
+      <div class="section-title">Class Schedule</div>
+    </div>
+    <div class="schedule-grid">
+      <div class="sch-time"></div>
+      <div class="sch-header">MON</div>
+      <div class="sch-header">TUE</div>
+      <div class="sch-header">WED</div>
+      <div class="sch-header">THU</div>
+      <div class="sch-header">FRI</div>
+      <div class="sch-header">SAT</div>
+      <div class="sch-header">SUN</div>
+
+      <div class="sch-time">6 AM</div>
+      <div class="sch-cell crossfit"><div class="sch-class">CrossFit<br><span style="font-weight:400;opacity:0.7">M.Blake</span></div></div>
+      <div class="sch-cell empty"></div>
+      <div class="sch-cell crossfit"><div class="sch-class">CrossFit<br><span style="font-weight:400;opacity:0.7">D.Reyes</span></div></div>
+      <div class="sch-cell empty"></div>
+      <div class="sch-cell crossfit"><div class="sch-class">CrossFit<br><span style="font-weight:400;opacity:0.7">M.Blake</span></div></div>
+      <div class="sch-cell hiit"><div class="sch-class">HIIT<br><span style="font-weight:400;opacity:0.7">D.Reyes</span></div></div>
+      <div class="sch-cell empty"></div>
+
+      <div class="sch-time">8 AM</div>
+      <div class="sch-cell yoga"><div class="sch-class">Yoga<br><span style="font-weight:400;opacity:0.7">Z.Okafor</span></div></div>
+      <div class="sch-cell boxing"><div class="sch-class">Boxing<br><span style="font-weight:400;opacity:0.7">L.Santos</span></div></div>
+      <div class="sch-cell yoga"><div class="sch-class">Yoga<br><span style="font-weight:400;opacity:0.7">Z.Okafor</span></div></div>
+      <div class="sch-cell boxing"><div class="sch-class">Boxing<br><span style="font-weight:400;opacity:0.7">L.Santos</span></div></div>
+      <div class="sch-cell yoga"><div class="sch-class">Yoga<br><span style="font-weight:400;opacity:0.7">Z.Okafor</span></div></div>
+      <div class="sch-cell yoga"><div class="sch-class">Flow Yoga<br><span style="font-weight:400;opacity:0.7">Z.Okafor</span></div></div>
+      <div class="sch-cell yoga"><div class="sch-class">Yoga<br><span style="font-weight:400;opacity:0.7">Z.Okafor</span></div></div>
+
+      <div class="sch-time">10 AM</div>
+      <div class="sch-cell hiit"><div class="sch-class">HIIT<br><span style="font-weight:400;opacity:0.7">T.Hargrove</span></div></div>
+      <div class="sch-cell crossfit"><div class="sch-class">CrossFit<br><span style="font-weight:400;opacity:0.7">D.Reyes</span></div></div>
+      <div class="sch-cell empty"></div>
+      <div class="sch-cell crossfit"><div class="sch-class">CrossFit<br><span style="font-weight:400;opacity:0.7">M.Blake</span></div></div>
+      <div class="sch-cell hiit"><div class="sch-class">HIIT<br><span style="font-weight:400;opacity:0.7">D.Reyes</span></div></div>
+      <div class="sch-cell boxing"><div class="sch-class">Boxing<br><span style="font-weight:400;opacity:0.7">L.Santos</span></div></div>
+      <div class="sch-cell hiit"><div class="sch-class">HIIT<br><span style="font-weight:400;opacity:0.7">T.Hargrove</span></div></div>
+
+      <div class="sch-time">6 PM</div>
+      <div class="sch-cell boxing"><div class="sch-class">Boxing<br><span style="font-weight:400;opacity:0.7">L.Santos</span></div></div>
+      <div class="sch-cell hiit"><div class="sch-class">HIIT<br><span style="font-weight:400;opacity:0.7">D.Reyes</span></div></div>
+      <div class="sch-cell boxing"><div class="sch-class">Boxing<br><span style="font-weight:400;opacity:0.7">L.Santos</span></div></div>
+      <div class="sch-cell yoga"><div class="sch-class">Yoga<br><span style="font-weight:400;opacity:0.7">Z.Okafor</span></div></div>
+      <div class="sch-cell crossfit"><div class="sch-class">CrossFit<br><span style="font-weight:400;opacity:0.7">M.Blake</span></div></div>
+      <div class="sch-cell empty"></div>
+      <div class="sch-cell empty"></div>
+
+      <div class="sch-time">8 PM</div>
+      <div class="sch-cell empty"></div>
+      <div class="sch-cell yoga"><div class="sch-class">Yoga<br><span style="font-weight:400;opacity:0.7">Z.Okafor</span></div></div>
+      <div class="sch-cell hiit"><div class="sch-class">HIIT<br><span style="font-weight:400;opacity:0.7">T.Hargrove</span></div></div>
+      <div class="sch-cell crossfit"><div class="sch-class">CrossFit<br><span style="font-weight:400;opacity:0.7">D.Reyes</span></div></div>
+      <div class="sch-cell empty"></div>
+      <div class="sch-cell empty"></div>
+      <div class="sch-cell empty"></div>
+    </div>
+
+    <div style="display:flex; gap:12px; margin-top:1rem; flex-wrap:wrap;">
+      <div style="display:flex; align-items:center; gap:6px; font-size:11px; color:var(--muted);"><div style="width:12px;height:12px;background:rgba(226,75,74,0.3);border:0.5px solid rgba(226,75,74,0.5);border-radius:2px;"></div>CrossFit</div>
+      <div style="display:flex; align-items:center; gap:6px; font-size:11px; color:var(--muted);"><div style="width:12px;height:12px;background:rgba(127,119,221,0.3);border:0.5px solid rgba(127,119,221,0.5);border-radius:2px;"></div>Yoga</div>
+      <div style="display:flex; align-items:center; gap:6px; font-size:11px; color:var(--muted);"><div style="width:12px;height:12px;background:rgba(239,159,39,0.3);border:0.5px solid rgba(239,159,39,0.5);border-radius:2px;"></div>Boxing</div>
+      <div style="display:flex; align-items:center; gap:6px; font-size:11px; color:var(--muted);"><div style="width:12px;height:12px;background:rgba(29,158,117,0.3);border:0.5px solid rgba(29,158,117,0.5);border-radius:2px;"></div>HIIT</div>
+    </div>
+  </div>
+</div>
+
+<!-- TRACKER -->
+<div id="tracker" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-kicker">Your Progress</div>
+      <div class="section-title">Fitness Tracker</div>
+    </div>
+    <div class="tracker-grid">
+      <div class="tracker-metric">
+        <div class="metric-label">Body Weight</div>
+        <div class="metric-value">82.4 <span class="metric-unit">kg</span></div>
+        <div style="font-size:11px; color:#5DCAA5; margin-top:4px;">↓ 3.2 kg this month</div>
+        <div class="metric-bar"><div class="metric-fill" style="width:68%"></div></div>
+      </div>
+      <div class="tracker-metric">
+        <div class="metric-label">Body Fat %</div>
+        <div class="metric-value">18.2 <span class="metric-unit">%</span></div>
+        <div style="font-size:11px; color:#5DCAA5; margin-top:4px;">↓ 2.1% this month</div>
+        <div class="metric-bar"><div class="metric-fill" style="width:40%"></div></div>
+      </div>
+      <div class="tracker-metric">
+        <div class="metric-label">Workouts This Month</div>
+        <div class="metric-value">14 <span class="metric-unit">/ 20</span></div>
+        <div style="font-size:11px; color:#FAC775; margin-top:4px;">🔥 7-day streak</div>
+        <div class="metric-bar"><div class="metric-fill" style="width:70%"></div></div>
+      </div>
+      <div class="tracker-metric">
+        <div class="metric-label">Calories Burned</div>
+        <div class="metric-value">8,420 <span class="metric-unit">kcal</span></div>
+        <div style="font-size:11px; color:#5DCAA5; margin-top:4px;">↑ 12% vs last month</div>
+        <div class="metric-bar"><div class="metric-fill" style="width:84%"></div></div>
+      </div>
+    </div>
+
+    <div style="background:var(--bg2); border:0.5px solid var(--border); border-radius:4px; padding:1.5rem;">
+      <div style="font-size:11px; color:var(--muted); letter-spacing:2px; text-transform:uppercase; margin-bottom:1rem;">Weekly Activity — Calories Burned</div>
+      <div style="display:flex; align-items:flex-end; gap:6px; height:80px;">
+        <div style="display:flex; flex-direction:column; align-items:center; flex:1; gap:4px;">
+          <div style="background:var(--red); border-radius:2px; width:100%; height:55px;"></div>
+          <div style="font-size:10px; color:var(--muted);">M</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; flex:1; gap:4px;">
+          <div style="background:rgba(226,75,74,0.3); border-radius:2px; width:100%; height:30px;"></div>
+          <div style="font-size:10px; color:var(--muted);">T</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; flex:1; gap:4px;">
+          <div style="background:var(--red); border-radius:2px; width:100%; height:70px;"></div>
+          <div style="font-size:10px; color:var(--muted);">W</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; flex:1; gap:4px;">
+          <div style="background:rgba(226,75,74,0.3); border-radius:2px; width:100%; height:20px;"></div>
+          <div style="font-size:10px; color:var(--muted);">T</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; flex:1; gap:4px;">
+          <div style="background:var(--red); border-radius:2px; width:100%; height:65px;"></div>
+          <div style="font-size:10px; color:var(--muted);">F</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; flex:1; gap:4px;">
+          <div style="background:var(--red); border-radius:2px; width:100%; height:48px;"></div>
+          <div style="font-size:10px; color:var(--muted);">S</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; flex:1; gap:4px;">
+          <div style="background:rgba(255,255,255,0.06); border-radius:2px; width:100%; height:8px;"></div>
+          <div style="font-size:10px; color:var(--muted);">S</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NUTRITION -->
+<div id="nutrition" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-kicker">Daily Overview</div>
+      <div class="section-title">Nutrition Tracker</div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:1.5rem;">
+      <div style="background:var(--bg2); border:0.5px solid var(--border); border-radius:4px; padding:1.5rem;">
+        <div style="font-size:11px; color:var(--muted); letter-spacing:2px; text-transform:uppercase; margin-bottom:8px;">Calories Today</div>
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:52px; line-height:1;">1,840 <span style="font-size:20px; color:var(--muted); font-family:'DM Sans',sans-serif;font-weight:400;">/ 2,400</span></div>
+        <div style="font-size:12px; color:#639922; margin-top:4px;">✓ 560 remaining</div>
+        <div style="height:4px; background:rgba(255,255,255,0.06); border-radius:2px; margin-top:12px;"><div style="width:76%; height:100%; background:#639922; border-radius:2px;"></div></div>
+      </div>
+      <div style="background:var(--bg2); border:0.5px solid var(--border); border-radius:4px; padding:1.5rem;">
+        <div style="font-size:11px; color:var(--muted); letter-spacing:2px; text-transform:uppercase; margin-bottom:1rem;">Macros Split</div>
+        <div style="display:flex; gap:1rem;">
+          <div style="text-align:center;">
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:28px; color:var(--accent);">42%</div>
+            <div style="font-size:11px; color:var(--muted);">Protein</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:28px; color:#AFA9EC;">35%</div>
+            <div style="font-size:11px; color:var(--muted);">Carbs</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:28px; color:#FAC775;">23%</div>
+            <div style="font-size:11px; color:var(--muted);">Fats</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:var(--bg2); border:0.5px solid var(--border); border-radius:4px; padding:1.5rem;">
+      <div style="font-size:11px; color:var(--muted); letter-spacing:2px; text-transform:uppercase; margin-bottom:1.5rem;">Nutrient Details</div>
+      <div class="nutrition-bars">
+        <div class="nut-row">
+          <div class="nut-header">
+            <span class="nut-name">Protein</span>
+            <span class="nut-val">156g / 180g</span>
+          </div>
+          <div class="nut-bar"><div class="nut-fill green" style="width:87%"></div></div>
+        </div>
+        <div class="nut-row">
+          <div class="nut-header">
+            <span class="nut-name">Carbohydrates</span>
+            <span class="nut-val">210g / 240g</span>
+          </div>
+          <div class="nut-bar"><div class="nut-fill green" style="width:88%"></div></div>
+        </div>
+        <div class="nut-row">
+          <div class="nut-header">
+            <span class="nut-name">Fats</span>
+            <span class="nut-val">58g / 70g</span>
+          </div>
+          <div class="nut-bar"><div class="nut-fill green" style="width:83%"></div></div>
+        </div>
+        <div class="nut-row">
+          <div class="nut-header">
+            <span class="nut-name">Sugar</span>
+            <span class="nut-val">42g / 50g</span>
+          </div>
+          <div class="nut-bar"><div class="nut-fill yellow" style="width:84%"></div></div>
+        </div>
+        <div class="nut-row">
+          <div class="nut-header">
+            <span class="nut-name">Sodium</span>
+            <span class="nut-val">2,240mg / 2,300mg</span>
+          </div>
+          <div class="nut-bar"><div class="nut-fill red" style="width:97%"></div></div>
+        </div>
+        <div class="nut-row">
+          <div class="nut-header">
+            <span class="nut-name">Water Intake</span>
+            <span class="nut-val">2.1L / 3.0L</span>
+          </div>
+          <div class="nut-bar"><div class="nut-fill yellow" style="width:70%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-kicker">Get In Touch</div>
+      <div class="section-title">Contact Us</div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon"><i class="ti ti-map-pin" aria-hidden="true" style="color:var(--accent)"></i></div>
+          <div>
+            <div class="contact-detail-label">Address</div>
+            <div class="contact-detail-val">142 Iron District, Downtown<br>New York, NY 10001</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="ti ti-phone" aria-hidden="true" style="color:var(--accent)"></i></div>
+          <div>
+            <div class="contact-detail-label">Phone</div>
+            <div class="contact-detail-val">+1 (212) 555-0188</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="ti ti-mail" aria-hidden="true" style="color:var(--accent)"></i></div>
+          <div>
+            <div class="contact-detail-label">Email</div>
+            <div class="contact-detail-val">hello@ironcorefitness.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="ti ti-clock" aria-hidden="true" style="color:var(--accent)"></i></div>
+          <div>
+            <div class="contact-detail-label">Hours</div>
+            <div class="contact-detail-val">Mon–Fri: 5AM – 11PM<br>Sat–Sun: 7AM – 9PM</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <input type="text" placeholder="Full name" />
+        <input type="email" placeholder="Email address" />
+        <input type="text" placeholder="Subject" />
+        <textarea rows="4" placeholder="Your message..."></textarea>
+        <button class="btn-primary" style="align-self:flex-start; padding:12px 28px;">Send Message</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showSection(id, link) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (link) link.classList.add('active');
+}
+</script>
